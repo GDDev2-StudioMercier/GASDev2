@@ -7,6 +7,7 @@
 #include "AbilitySystemInterface.h"
 #include "GASPlayerState.generated.h"
 
+class UGASPlayerAttributeSet;
 class UGASAbilitySystemComponent;
 /**
  * 
@@ -20,6 +21,9 @@ class GASTEMPLATE_API AGASPlayerState : public APlayerState, public IAbilitySyst
 	
 	UPROPERTY(EditDefaultsOnly)
 	UGASAbilitySystemComponent* AbilitySystemComponent;
+	
+	UPROPERTY()
+	UGASPlayerAttributeSet* PlayerAttributes;
 	
 public:
 	UFUNCTION()

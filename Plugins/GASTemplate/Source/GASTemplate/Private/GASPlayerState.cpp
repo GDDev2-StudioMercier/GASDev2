@@ -4,6 +4,7 @@
 #include "GASPlayerState.h"
 
 #include "GASAbilitySystemComponent.h"
+#include "GASPlayerAttributeSet.h"
 
 AGASPlayerState::AGASPlayerState()
 {
@@ -11,6 +12,8 @@ AGASPlayerState::AGASPlayerState()
 	AbilitySystemComponent->SetIsReplicated(true);
 	AbilitySystemComponent->SetReplicationMode(EGameplayEffectReplicationMode::Mixed);
 	SetNetUpdateFrequency(100);
+	
+	PlayerAttributes = CreateDefaultSubobject<UGASPlayerAttributeSet>(TEXT("PlayerAttributes"));
 }
 
 UAbilitySystemComponent* AGASPlayerState::GetAbilitySystemComponent() const

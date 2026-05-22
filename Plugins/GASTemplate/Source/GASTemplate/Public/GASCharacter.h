@@ -3,12 +3,13 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "AbilitySystemInterface.h"
 #include "GASAbilitySystemComponent.h"
 #include "GameFramework/Character.h"
 #include "GASCharacter.generated.h"
 
 UCLASS()
-class GASTEMPLATE_API AGASCharacter : public ACharacter
+class GASTEMPLATE_API AGASCharacter : public ACharacter, public IAbilitySystemInterface
 {
 	GENERATED_BODY()
 
@@ -34,4 +35,6 @@ public:
 	
 	UPROPERTY()
 	UGASAbilitySystemComponent* AbilitySystemComponent;
+	
+	virtual UAbilitySystemComponent* GetAbilitySystemComponent() const override;
 };

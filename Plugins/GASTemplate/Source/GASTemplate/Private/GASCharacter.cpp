@@ -65,3 +65,8 @@ void AGASCharacter::OnRep_PlayerState()
 	}
 }
 
+UAbilitySystemComponent* AGASCharacter::GetAbilitySystemComponent() const
+{
+	return AbilitySystemComponent;
+}
+
